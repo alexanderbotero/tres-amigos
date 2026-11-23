@@ -19,22 +19,22 @@ An [Agent Skill](https://platform.claude.com/docs/en/agents-and-tools/agent-skil
 
 ## Why
 
-Agents debating each other tend to agree out of politeness, and a debate that converges without friction discovers nothing. This skill is built around three counter-measures: amigos **hold their position** unless a well-founded argument moves them (and must name the argument that did), each amigo declares up front **what evidence would change their mind**, and every round starts with a **fresh agent** reading compact minutes instead of an ever-growing transcript.
+Agents debating each other tend to agree out of politeness, and a debate that converges without friction discovers nothing. This skill is built around three counter-measures: amigos **hold their position** unless a well-founded argument moves them (and must name the argument that did), each amigo declares up front **what evidence would change their mind**, and every round starts with a **fresh agent** reading compact minutes instead of an ever-growing transcript. Every claim names its source or is marked `[ASSUMED]`, and points marked **Settled** stay closed unless someone brings a new fact.
 
 ## How it works
 
 1. **Banner** — the three sombreros, always, printed from `assets/banner.txt`.
-2. **Framing** — topic, context, amigos, and parameters extracted from your request.
+2. **Framing** — topic, context (verifiable facts with their source), amigos, and parameters extracted from your request. The moderator may invite a fourth amigo when the evidence shows a perspective the trio lacks.
 3. **The debate loop** — each iteration, every amigo (fresh) receives their persona card plus the minutes, answers the strongest arguments against them, concedes what they must, and pushes a shared proposal forward. The moderator updates the minutes, checks for consensus, and poses the crux question if a round stalls.
 4. **The verdict** — executive summary, points of consensus, unresolved disagreements, moderator's analysis, recommendation, next steps.
-5. **The minutes file** — the full auditable record (every intervention, every round's minutes, the verdict) saved as markdown.
+5. **The minutes file** (on request) — the full auditable record (every intervention, every round's minutes, the verdict) saved as markdown.
 
 With subagents available (Claude Code, Cowork) each iteration spawns its amigos in parallel; without them (claude.ai) the debate is simulated sequentially. The skill is written in English, but the exercise always runs in **the language of your request**.
 
 ## The default trio
 
 - 🏗️ **The Architect** — the best technical solution, optimal design, best practices. Risk: over-engineering.
-- 🔍 **The Auditor** — efficient, simple, understandable processes; solves the cause, not the symptom. Risk: undershooting.
+- 🔍 **The Auditor** — efficient, simple, understandable processes; the best code is the code never written. Risk: undershooting.
 - 🤝 **The Client** — real value, reasonable timelines, something the team can actually operate. Risk: underestimating cost.
 
 You can redefine any amigo at invocation time (role, values, references), run with 2–4 of them, or ask for the **classic trio** (Business / Development / QA). See [`references/personas.md`](references/personas.md).
@@ -79,9 +79,9 @@ Parameters (all optional, stated in plain language in your request):
 
 | Parameter | Default | Options |
 |---|---|---|
-| `iterations` | 5, or until consensus | any number |
+| `iterations` | 10, or until consensus | any number |
 | `detail on screen` | `summary` (minutes per round) | `full`, `verdict only` |
-| `minutes file` | yes | say "no file" |
+| `minutes file` | no | ask for it ("save the minutes") |
 | amigos | default trio | redefine any, 2–4 amigos, or "classic trio" |
 | language | language of your request | any |
 
@@ -100,7 +100,7 @@ tres-amigos/
 
 This skill stands on three sets of ideas:
 
-- **[ponytail](https://github.com/DietrichGebert/ponytail)** — the "lazy senior dev" philosophy (lazy = efficient, not careless): solve the cause, not the symptom; the best code is the code never written; boring over clever. Distilled into the Auditor's operating principles.
+- **[ponytail](https://github.com/DietrichGebert/ponytail)** — the "lazy senior dev" philosophy (lazy = efficient, not careless): solve the cause, not the symptom; the best code is the code never written; boring over clever. Distilled into the Auditor's operating principles and the debate rules.
 - **[Ralph Wiggum](https://ghuntley.com/ralph/)** — Geoffrey Huntley's technique of running agents in a loop with a **fresh context every iteration**, keeping state in files rather than in a growing conversation. It inspired this skill's core mechanic: fresh amigos every round, with compact minutes as the only state that travels — no context rot, near-flat token cost.
 - **Prompting best practices** — [Anthropic's prompting guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), the [Prompting Guide](https://www.promptingguide.ai/techniques), and [MIT Sloan's effective prompts](https://mitsloanedtech.mit.edu/ai/basics/effective-prompts/). Distilled into the Architect's operating principles, and applied to the authoring of the skill itself.
 
