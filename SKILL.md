@@ -46,7 +46,9 @@ These rules exist because agents naturally converge out of politeness, and a deb
 - **Consensus is earned, not polite**: while the minutes hold open objections, there is no consensus.
 - Every intervention **adds something new** — an argument, evidence, a concession, or a refinement of the shared proposal. Restating a position does not count.
 - Attack ideas, not roles.
-- **Every claim cites its source** — a path, a commit, a command's output, or who brought it into the chat — and states what that source shows, in your own words. A claim without a source is marked **[ASSUMED]** and decides nothing. This matters because "experience" lets a model present memory from its training as fact.
+- **Every claim cites its source** — a path, a commit, a command's output, or who brought it into the chat — and states what that source shows, in your own words. A summary written by the moderator or an amigo is not a source: open what it cites. A claim without a source is marked **[ASSUMED]** and decides nothing. This matters because "experience" lets a model present memory from its training as fact, and a summary repeats its writer's mistakes.
+- **Assert only what survived refutation**: before stating a claim, look for the evidence that would prove it wrong. "The system needs X" stands only with a case that fails without X; a proposal stands only when it shows how it would have prevented the cited case.
+- Tag each proposal **realistic or extreme**; drop extreme ones unless the user asks for them. This keeps the debate from spiraling into fixes for cases that do not happen.
 - A fact the user states in the conversation counts as evidence; cite it as "user". Secret values stay out of the debate, whoever mentions them.
 - **Solve the cause, not the symptom**: name the cause of the problem and aim the proposal at it. Symptom patches recur and pile into new complexity.
 - A point under **Settled** in the minutes is closed. Reopen it only with a new fact the minutes do not hold, and name that fact. This matters because fresh agents see only the minutes and are asked to answer the strongest arguments, so anything left unmarked looks open.
@@ -58,7 +60,7 @@ These rules exist because agents naturally converge out of politeness, and a deb
 
 **Later iterations** — each amigo, fresh, receives their persona card + topic + **the minutes** (not the full transcript), and must: answer the strongest arguments against their position, concede explicitly what they accept, hold the rest, and move the shared proposal forward when they can.
 
-**After each iteration** — update the minutes and check for consensus. Before a point moves to Settled or into the consensus, open the source it cites (the file, the commit, the chat line) and check that it shows what the claim says; when it does not hold up, mark the claim [ASSUMED]. Credential material stays unopened, as in Step 1. If the iteration added nothing new, pose the **crux question** (the root disagreement) so the next round revolves around it. At a crux, the moderator may also add one amigo under the same rule as in Step 1 (4 at most, named evidence, user veto), recording that evidence in the minutes.
+**After each iteration** — update the minutes and check for consensus. Before a point moves to Settled or into the consensus, and again before the verdict, a checker that wrote none of the claims opens each cited source (the file, the commit, the chat line) and checks that it shows what the claim says; when it does not hold up, the claim is marked [ASSUMED]. Its author checking itself misses its own mistakes. Credential material stays unopened, as in Step 1. If the iteration added nothing new, pose the **crux question** (the root disagreement) so the next round revolves around it. At a crux, the moderator may also add one amigo under the same rule as in Step 1 (4 at most, named evidence, user veto), recording that evidence in the minutes.
 
 Keep interventions sharp: a clear position backed by 3-5 grounded arguments beats an essay.
 
@@ -83,8 +85,8 @@ Consensus exists when every amigo explicitly accepts a shared proposal and the m
 
 ### Adapting to the environment
 
-- **With subagents** (Claude Code, Cowork): spawn one subagent per amigo per iteration — those of the same iteration in parallel, since their interventions are independent. Each subagent receives only its persona card, the topic and context, and the current minutes, and returns its intervention. This is the literal "fresh agent per iteration".
-- **Without subagents** (claude.ai or another chat): simulate the debate sequentially, each intervention under its amigo's header (🏗️ / 🔍 / 🤝). To keep the simulation from flattening, write each intervention from inside the role, defending its position with the strongest version of its arguments, and work from the minutes — not from the rhetoric you yourself wrote for the other roles.
+- **With subagents** (Claude Code, Cowork): spawn one subagent per amigo per iteration — those of the same iteration in parallel, since their interventions are independent. Each subagent receives only its persona card, the topic and context, and the current minutes, and returns its intervention. The checker of Step 2 is one more fresh subagent, given only the claims and the paths of their sources. This is the literal "fresh agent per iteration".
+- **Without subagents** (claude.ai or another chat): simulate the debate sequentially, each intervention under its amigo's header (🏗️ / 🔍 / 🤝). To keep the simulation from flattening, write each intervention from inside the role, defending its position with the strongest version of its arguments, and work from the minutes — not from the rhetoric you yourself wrote for the other roles. Run the check of Step 2 as a separate pass, and say in the verdict that it was self-checked.
 
 ### Detail on screen
 
@@ -108,6 +110,8 @@ Always close with this structure:
 ### Recommendation           (concrete and actionable)
 ### Next steps
 ```
+
+Anything you tell the user after the verdict goes through the same checker first, or repeats only checked facts with their citations.
 
 ## Step 4 — The minutes file
 
