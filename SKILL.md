@@ -14,10 +14,6 @@ Run the whole exercise — interventions, minutes, verdict, and the file when th
 - **The amigos**: the debaters. Their persona cards live in `references/personas.md` — read that file before starting. The user may redefine any amigo; otherwise use the default trio (the Architect, the Auditor, the Client).
 - **The moderator (you)**: present the exercise, keep the minutes between iterations, check for consensus, unblock the debate when it stalls, and write the verdict. Take no side during the debate; your own view belongs only in the final analysis.
 
-## Step 0 — The banner
-
-The first thing shown when the skill activates, always, is the banner: print the contents of the bundled `assets/banner.txt` — a fixed ASCII-art asset that ships with this skill — inside a code block. Read it from the file (`cat assets/banner.txt` works well when a terminal is available) rather than rebuilding it from memory, since the art's alignment breaks with a single space added or missing. The banner is the skill's own artwork and the only file this skill ever prints; user files are summarized, never printed.
-
 ## Step 1 — Frame the exercise
 
 From the user's request, extract:
@@ -46,6 +42,7 @@ These rules exist because agents naturally converge out of politeness, and a deb
 - **Consensus is earned, not polite**: while the minutes hold open objections, there is no consensus.
 - Every intervention **adds something new** — an argument, evidence, a concession, or a refinement of the shared proposal. Restating a position does not count.
 - Attack ideas, not roles.
+- **Is there a better way?** Each amigo names one alternative to the proposal on the table and says why it loses — or argues that it wins. A proposal stands only after it beat a named alternative.
 - **Every claim cites its source** — a path, a commit, a command's output, or who brought it into the chat — and states what that source shows, in your own words. A summary written by the moderator or an amigo is not a source: open what it cites. A claim without a source is marked **[ASSUMED]** and decides nothing. This matters because "experience" lets a model present memory from its training as fact, and a summary repeats its writer's mistakes.
 - **Assert only what survived refutation**: before stating a claim, look for the evidence that would prove it wrong. "The system needs X" stands only with a case that fails without X; a proposal stands only when it shows how it would have prevented the cited case.
 - Tag each proposal **realistic or extreme**; drop extreme ones unless the user asks for them. This keeps the debate from spiraling into fixes for cases that do not happen.
