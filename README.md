@@ -19,13 +19,13 @@ An [Agent Skill](https://platform.claude.com/docs/en/agents-and-tools/agent-skil
 
 ## Why
 
-Agents debating each other tend to agree out of politeness, and a debate that converges without friction discovers nothing. This skill is built around four counter-measures: amigos **hold their position** unless a well-founded argument moves them (and must name the argument that did), each amigo declares up front **what evidence would change their mind**, each amigo asks **is there a better way?** and names an alternative, and every round starts with a **fresh agent** reading compact minutes instead of an ever-growing transcript. Every claim names its source or is marked `[ASSUMED]`, and points marked **Settled** stay closed unless someone brings a new fact.
+Agents debating each other tend to agree out of politeness, and a debate that converges without friction discovers nothing. This skill is built around four counter-measures: amigos **hold their position** unless a well-founded argument moves them (and must name the argument that did), each amigo declares up front **what evidence would change their mind**, each amigo asks **is there a better way?** and names an alternative, and every round starts with a **fresh agent** reading compact minutes instead of an ever-growing transcript. Every claim names its source or is marked `[ASSUMED]`, and points marked **Settled** stay closed unless someone brings a new fact. The debate starts from the literal words of the request, so a part nobody asked for is named to you but never agreed, however realistic it sounds.
 
 ## How it works
 
-1. **Framing** — topic, context (verifiable facts with their source), amigos, and parameters extracted from your request. The moderator may invite a fourth amigo when the evidence shows a perspective the trio lacks.
-2. **The debate loop** — each iteration, every amigo (fresh) receives their persona card plus the minutes, answers the strongest arguments against them, concedes what they must, and pushes a shared proposal forward. The moderator updates the minutes, checks for consensus, and poses the crux question if a round stalls.
-3. **The verdict** — executive summary, points of consensus, unresolved disagreements, moderator's analysis, recommendation, next steps.
+1. **Framing** — topic, the literal words of what was asked, context (verifiable facts with their source), amigos, and parameters extracted from your request. The moderator may invite a fourth amigo when the evidence shows a perspective the trio lacks.
+2. **The debate loop** — each iteration, every amigo (fresh) receives their persona card plus the minutes, answers the strongest arguments against them, concedes what they must, and pushes a shared proposal forward; each proposal is tagged asked or not asked. The moderator updates the minutes, checks for consensus, and poses the crux question if a round stalls.
+3. **The verdict** — executive summary, points of consensus, what nobody asked for (one line each, for you to decide), unresolved disagreements, moderator's analysis, recommendation, next steps.
 4. **The minutes file** (on request) — the full auditable record (every intervention, every round's minutes, the verdict) saved as markdown.
 
 With subagents available (Claude Code, Cowork) each iteration spawns its amigos in parallel; without them (claude.ai) the debate is simulated sequentially. The skill is written in English, but the exercise always runs in **the language of your request**.
